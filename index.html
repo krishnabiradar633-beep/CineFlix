@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineFlix | Professional Movie Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+--n-red:#E50914;
+--n-black:#050505;
+--n-card:#181818;
+--n-text:#ffffff;
+--n-muted:#777;
+--transition:all 0.4s cubic-bezier(.175,.885,.32,1.275);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth;}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--n-black);
+color:var(--n-text);
+display:flex;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+nav{
+width:260px;
+background:#000;
+padding:2rem 1.2rem;
+position:fixed;
+height:100vh;
+border-right:1px solid #222;
+display:flex;
+flex-direction:column;
+z-index:100;
+}
+
+.nav-logo{
+font-family:'Bebas Neue';
+color:var(--n-red);
+font-size:2.8rem;
+margin-bottom:2rem;
+cursor:pointer;
+}
+
+nav ul{list-style:none;}
+nav ul li{margin:8px 0;}
+
+nav ul li a{
+color:var(--n-muted);
+text-decoration:none;
+font-weight:600;
+padding:12px 15px;
+display:flex;
+align-items:center;
+gap:12px;
+border-radius:8px;
+transition:var(--transition);
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+background:var(--n-card);
+color:white;
+box-shadow:inset 4px 0 0 var(--n-red);
+}
+main{margin-left:260px;width:calc(100% - 260px);}
+.hero{
+height:55vh;
+background-size:cover!important;
+background-position:center!important;
+display:flex;
+align-items:center;
+padding:0 60px;
+position:relative;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(to right,rgba(0,0,0,.9),transparent 80%),
+linear-gradient(to top,var(--n-black),transparent 50%);
+}
+
+.hero-content{position:relative;z-index:2;max-width:700px;}
+
+.hero-title{
+font-family:'Bebas Neue';
+font-size:5rem;
+margin-bottom:15px;
+}
+
+.hero-desc{
+font-size:1.1rem;
+color:#ccc;
+margin-bottom:25px;
+}
+
+.btn-play{
+padding:12px 35px;
+background:var(--n-red);
+color:white;
+border:none;
+border-radius:4px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.content-area{padding:40px 60px;}
+
+.section-title{
+font-size:1.8rem;
+margin-bottom:25px;
+}
+.search-box{
+margin-bottom:25px;
+}
+
+.search-box input{
+width:100%;
+padding:12px 15px;
+border-radius:6px;
+border:none;
+outline:none;
+font-size:0.95rem;
+background:#111;
+color:white;
+border:1px solid #333;
+}
+
+.search-box input:focus{
+border:1px solid var(--n-red);
+}
+.movie-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:30px;
+}
+
+.movie-card{
+border-radius:10px;
+overflow:hidden;
+transition:var(--transition);
+cursor:pointer;
+background:var(--n-card);
+}
+
+.movie-card:hover{
+transform:scale(1.08);
+z-index:10;
+box-shadow:0 15px 30px rgba(0,0,0,.5);
+}
+
+.movie-card img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.movie-overlay{
+padding:12px;
+background:var(--n-card);
+border-top:1px solid #333;
+}
+
+.m-title{
+font-size:.95rem;
+font-weight:700;
+margin-bottom:4px;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis;
+}
+
+.m-rating{
+color:#f5c518;
+font-size:.8rem;
+font-weight:bold;
+}
+
+.badge{
+background:var(--n-red);
+padding:2px 8px;
+border-radius:10px;
+font-size:.7rem;
+margin-left:auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="nav-logo" onclick="switchPage('Home')">CINEFLIX</div>
+
+<ul>
+<li><a href="#" onclick="switchPage('Home')" class="active" id="nav-Home">🏠 Home</a></li>
+<li><a href="#" onclick="switchPage('Action')" id="nav-Action">⚔️ Action</a></li>
+<li><a href="#" onclick="switchPage('Anime')" id="nav-Anime">🎌 Anime</a></li>
+<li><a href="#" onclick="switchPage('Sci-Fi')" id="nav-Sci-Fi">🚀 Sci-Fi</a></li>
+<li><a href="#" onclick="switchPage('Comedy')" id="nav-Comedy">😂 Comedy</a></li>
+<li><a href="#" onclick="switchPage('Romantic')" id="nav-Romantic">💕 Romantic</a></li>
+<li><a href="#" onclick="switchPage('Search')" id="nav-Search">🔍 Search</a></li>
+<li><a href="#" onclick="switchPage('History')" id="nav-History">🕒 History <span class="badge" id="hist-badge">0</span></a></li>
+</ul>
+
+<div style="margin-top:auto;padding:10px;font-size:.75rem;color:#444">
+Computer Science Project<br>KLH Hyderabad
+</div>
+
+</nav>
+
+<main>
+
+<div class="hero" id="hero-banner">
+
+<div class="hero-content">
+<h1 class="hero-title" id="hero-title">STAR VOYAGER</h1>
+
+<p class="hero-desc" id="hero-desc">
+The ultimate sci-fi journey through the stars.
+</p>
+
+<button class="btn-play" onclick="openMiniVideo()">▶ Play Now</button>
+</div>
+
+</div>
+
+<div class="content-area">
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="🔎 Search movies..." onkeyup="searchMovies()">
+</div>
+
+<h2 id="page-title" class="section-title">Featured Content</h2>
+
+<div class="movie-grid" id="movie-grid"></div>
+
+</div>
+
+
+</main>
+<div id="videoOverlay" style="display:none; position:fixed; bottom:20px; right:20px; width:320px; background:#111; border:2px solid #E50914; border-radius:12px; z-index:1000; box-shadow:0 10px 30px rgba(0,0,0,0.8); overflow:hidden;">
+    <div style="padding:8px 12px; display:flex; justify-content:space-between; align-items:center; background:#181818; border-bottom:1px solid #333;">
+        <span id="videoTitle" style="font-size:0.75rem; font-weight:bold; color:white; font-family:'Inter',sans-serif;">Now Playing...</span>
+        <span onclick="closeMiniVideo()" style="cursor:pointer; color:#E50914; font-weight:bold; font-size:1.4rem; line-height:1;">&times;</span>
+    </div>
+   <iframe id="mainVideo"
+width="100%"
+height="180"
+src="https://www.youtube.com/embed/daehldn5TBU"
+title="Movie Player"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+
+<script>
+   
+    
+function openMiniVideo() {
+    const overlay = document.getElementById('videoOverlay');
+    const video = document.getElementById('mainVideo');
+    const heroTitle = document.getElementById('hero-title').innerText;
+    
+    document.getElementById('videoTitle').innerText = "Preview: " + heroTitle;
+    
+    overlay.style.display = 'block';
+    video.play(); 
+}
+
+function closeMiniVideo() {
+    const overlay = document.getElementById('videoOverlay');
+    const video = document.getElementById('mainVideo');
+    
+    video.pause(); 
+    video.currentTime = 0; 
+    overlay.style.display = 'none';
+}
+
+
+
+
+        const movieDB = {
+            'Action': [
+                { title: 'John Wick 5', img: 'https://i.pinimg.com/736x/f4/17/a4/f417a4700818a9a37a9606eb63b288d6.jpg', rate: '4.8' },
+                { title: 'The Batman', img: 'https://i.pinimg.com/736x/ab/3d/63/ab3d6358c7ee93923de8caec086aa259.jpg', rate: '4.5' },
+                { title: 'Spider-Man', img: 'https://i.pinimg.com/736x/d0/1c/81/d01c813c2c23a52780e87318179cd9a9.jpg', rate: '4.9' },
+                { title: 'Dhurandhar 2', img: 'https://i.pinimg.com/736x/91/73/64/9173641ea91922a2bd18bd98c3a3e27d.jpg', rate: '4.2' },
+                { title: 'Top Gun', img: 'https://i.pinimg.com/1200x/bb/c8/06/bbc8064b3fce761b6a55b9969d497078.jpg', rate: '4.7' },
+                { title: 'Mission Impossible 7', img: 'https://i.pinimg.com/1200x/09/3f/d8/093fd855930ea618759467296b8ff448.jpg', rate: '4.6' },
+                { title: 'The Expendables 4', img: 'https://i.pinimg.com/736x/ed/17/ec/ed17ec6cd0d32e9e39dbd8ec87b89ddf.jpg', rate: '4.3' },
+                { title: 'Black Panther 2', img: 'https://i.pinimg.com/736x/95/1d/9c/951d9c6b3dcfda275538c922f8f0cd2b.jpg', rate: '4.8' },
+                { title: 'Guardians of the Galaxy Vol. 3', img: 'https://i.pinimg.com/1200x/c5/5b/72/c55b72e126f38668a758c7843da81a8f.jpg', rate: '4.7' },
+                { title: 'The Flash', img: 'https://i.pinimg.com/736x/e3/85/5b/e3855b8e6cac200c1c55d170531a7917.jpg', rate: '4.5' },
+                { title: 'Aquaman 2', img: 'https://i.pinimg.com/736x/50/bb/6e/50bb6e7a00c849f37c17d3a2704baaed.jpg', rate: '4.6' },
+                { title: 'Shazam 2', img: 'https://i.pinimg.com/1200x/2b/77/6e/2b776e673b710f746eb12ca78f23e03a.jpg', rate: '4.4' },
+                { title: 'Venom 3', img: 'https://i.pinimg.com/736x/33/11/c8/3311c83fb1c43e1862fb1af7f9d7697e.jpg', rate: '4.7' },
+                { title: 'Deadpool 3', img: 'https://i.pinimg.com/736x/3e/81/dc/3e81dc0518c1febdf5c1e738ca3814ab.jpg', rate: '4.9' },
+                { title: 'Thor: Love and Thunder', img: 'https://i.pinimg.com/1200x/62/ea/f9/62eaf9ab61fe06441dca84b862a00d80.jpg', rate: '4.6' },
+                { title: 'Captain Marvel 2', img: 'https://i.pinimg.com/1200x/b5/60/52/b5605291d711102eb7aa8b7c6cd60077.jpg', rate: '4.5' },
+                { title: 'Doctor Strange 2', img: 'https://i.pinimg.com/736x/74/ea/6d/74ea6d63f0b3dcfddf6f48c1ba3689a7.jpg', rate: '4.8' },
+                { title: 'Black Adam', img: 'https://i.pinimg.com/736x/51/9d/fc/519dfc7f6154a5fea3854f1fc4bbbe0e.jpg', rate: '4.7' },
+                { title: 'Eternals', img: 'https://i.pinimg.com/1200x/40/de/76/40de76d4fcc571e58bf069de1ea6c9cb.jpg', rate: '4.4' },    
+                { title: 'Black Widow', img: 'https://i.pinimg.com/736x/6b/3a/3d/6b3a3d98dd88514ddd2756a5784bda29.jpg', rate: '4.6' },
+                { title: 'Ant-Man 3', img: 'https://i.pinimg.com/1200x/20/a2/a6/20a2a66cb27f78eb9ec819c61bf298ab.jpg', rate: '4.5'  },
+            ],
+            'Anime': [
+                { title: 'Black Clover', img: 'https://imgs.search.brave.com/XSllGQiGzS4Z3A1gc1Vu9pHRkOumPbnnbZOcXGF4t_U/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJzLmNvbS9p/bWFnZXMvaGQvYmxh/Y2stY2xvdmVyLWFz/dGEtYW5kLXl1bm8t/OTQ4YjByZnlidWxu/ZjZhdi5qcGc', rate: '4.9' },
+                { title: 'Demon Slayer', img: 'https://imgs.search.brave.com/FG-r4w7hLBGyz-QJsxJjZPNYJZlslO7WVKBtYg54ViY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2VlL2Vi/L2YxL2VlZWJmMWY1/MDFlYTkzMTljNDMw/ZGYxMGNiOWE2Yjg1/LmpwZw', rate: '4.8' },
+                { title: 'JJK 0', img: 'https://i.pinimg.com/736x/05/f3/b3/05f3b393a457771f42c914bf56aff039.jpg', rate: '4.7' },
+                { title: 'Suzume', img: 'https://i.pinimg.com/1200x/84/f3/f4/84f3f4ffe50506b8e514377e51fb6a2f.jpg', rate: '4.6' },
+                { title: 'One Piece', img: 'https://i.pinimg.com/1200x/88/1b/70/881b70d63643d10182da01294948bc51.jpg', rate: '4.5' },
+                { title: 'Daily Life Of Immortal king', img: 'https://i.pinimg.com/736x/7f/89/2c/7f892cce3e0fc7574e09e1e0b5eee5e5.jpg', rate: '4.9' },
+                { title: 'Naruto', img: 'https://i.pinimg.com/1200x/76/76/af/7676afab9c60ee673c21655c181b8deb.jpg', rate: '4.8' },
+                { title: 'Bleach', img: 'https://i.pinimg.com/736x/e8/52/e0/e852e0d82dd2e5be72b54519f7995476.jpg', rate: '4.7' },
+                { title: 'One Punch Man', img: 'https://i.pinimg.com/1200x/6b/77/e3/6b77e36e39f79036d6645810ed3a7fe2.jpg', rate: '4.6' },
+                { title: 'Attack On Titan', img: 'https://i.pinimg.com/736x/67/b6/90/67b690140f09b858dd942c7a35e434e2.jpg', rate: '4.5' },
+                { title: 'Magic And Mushle', img: 'https://i.pinimg.com/736x/d3/6b/90/d36b9032cd30779f460b7842e044bf9c.jpg', rate: '4.7' },
+                { title: 'Death Note', img: 'https://i.pinimg.com/736x/04/8a/fc/048afcc1d1f6b331a63357c6c7fee96d.jpg', rate: '4.6' },
+                { title: 'Solo Leveling', img: 'https://i.pinimg.com/1200x/c6/db/1c/c6db1ce4ee68d9eeb1e5787077f50cec.jpg', rate: '4.5' },
+                { title: 'My Hero Academia', img: 'https://i.pinimg.com/1200x/b6/6b/99/b66b99b0aff6b86dd91c7fd77974a478.jpg', rate: '4.5' },
+                { title: 'Chainsaw Man', img: 'https://i.pinimg.com/736x/a1/46/7f/a1467fb9dfe067858af2003ef8925569.jpg', rate: '4.7' },
+                { title: 'Spy X Family', img: 'https://i.pinimg.com/736x/6f/4c/fb/6f4cfb4d2b080e72b02226fc868b1681.jpg', rate: '4.6' },
+                { title: 'Your Name', img: 'https://i.pinimg.com/736x/8c/82/f5/8c82f55fcb3fedbed73d9aeed86e9005.jpg', rate: '4.5' },
+            ],
+            'Sci-Fi': [
+               { title: 'Dune: Part 2', img: 'https://imgs.search.brave.com/jGsghe3Xmlqp8UWWrBmV0FMZSbAFsJVMS5kYVadRmiM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzYyL2Rj/L2ZmLzYyZGNmZjA0/MjE4NDk2NmM0NGY1/ODJjZTU2MzYzM2Q0/LmpwZw', rate: '4.9' },
+                { title: 'The Matrix', img: 'https://imgs.search.brave.com/nSzJtksNjFF7hclXuMYOJYllmMHX7983jxh0Ir2kbUY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMtbmEuc3NsLWlt/YWdlcy1hbWF6b24u/Y29tL2ltYWdlcy9J/LzcxSTMtWk5MWktM/LmpwZw', rate: '3.8' },
+                { title: 'Avatar 2', img: 'https://imgs.search.brave.com/8jCbj7Mb6n9JVzT4PpthTbEbzh_fHtS-397LJBmu6lk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJhY2Nlc3Mu/Y29tL2Z1bGwvNjM2/MDY4My5qcGc', rate: '4.1' },
+                { title: 'Interstellar', img: 'https://imgs.search.brave.com/IrDgQfaFHrhz8iaW7FShV0PtCNvCtzq7Q_Lb75iAupQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NTE0ekJMa3lKY0wu/anBn', rate: '4.9' },
+                { title: 'Inception', img: 'https://imgs.search.brave.com/9LFDIi5oeVLAPIk5gnaSn-RjcG2-jDpka6AJ8V7G7TI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/Y3JpdGljc2luYy5j/b20vcGhvdG9zL21v/dmllcG9zdGVycy9p/L2luY2VwdGlvbi5q/cGc', rate: '4.8' },
+                { title: 'Dark', img: 'https://imgs.search.brave.com/0T0akKYjwd3f6vQrK4n5O0uJ5ulcAUanyaFp9PsseLM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDQwNTY0/MDcuanBn', rate: '5.0' },
+                { title: 'Lost in space', img: 'https://imgs.search.brave.com/EyPAtRWegsEn5KJBgvUHXqZx9Ysy01kik9m5IssBPOs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJiYXQuY29t/L2ltZy84ODU5MDct/bG9zdC1pbi1zcGFj/ZS1uZXRmbGl4LWlk/ZWFzLWluLTIwMjMt/bG9zdC1pbi1zcGFj/ZS1sb3N0LXNwYWNl/LmpwZw', rate: '4.4' },
+                { title: 'The Martian', img: 'https://imgs.search.brave.com/86lnuMiIIee4f7Si4UzabhkmehAaw-SowX1eZQ40bh0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/eW91dHViZS5jb20v/dmkvbDctSmFjczFJ/NUUvbWF4cmVzZGVm/YXVsdC5qcGc', rate: '4.7' },
+                { title: 'Tenet', img: 'https://imgs.search.brave.com/lkM-rEp5jMSOVN3TGvPUoP7skELdDPgkJrF6PNVWAec/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZXM1LmFscGhhY29k/ZXJzLmNvbS8xMTgv/dGh1bWJiaWctMTE4/NDg1MC53ZWJw', rate: '4.0' },
+                { title: 'Arrival', img: 'https://imgs.search.brave.com/urpv30E9bluL2bFfej08LHiz1Wlt68q_DTdy4GByp4A/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS50aGVtb3ZpZWRi/Lm9yZy90L3AvdzIy/MF9hbmRfaDMzMF9m/YWNlL3hPTzRCemFT/QjRMZ0FNQlZwN0ZE/S2lLT3haTy5qcGc', rate: '4.6' },
+                { title: 'Ex Machina (2014) ', img: 'https://imgs.search.brave.com/06fVwtaMYjxoRpJhvL0b-8zkATJLaMI7H28TPc_nbJQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL00v/TVY1Qk1UVXhOemMw/T1RJeE1WNUJNbDVC/YW5CblhrRnRaVGd3/TkRJM056VTJOREVA/LmpwZw', rate: '5.0' },
+                { title: 'Annihilation (2018)', img: 'https://imgs.search.brave.com/gV4O4fBgUNQGDBmfn78U6y4XwmR32kCdCu0aj-8wnDM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLmVi/YXlpbWcuY29tL2lt/YWdlcy9nL0RHQUFB/ZVN3S3lGcExWbmQv/cy1sMjI1LmpwZw', rate: '4.4' },
+                { title: 'The Midnight Sky (2020)', img: 'https://imgs.search.brave.com/3-_3CVglGQ5Za5U9cxA1U3Tl0K3SZqKpCSRNDSPoDg0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL00v/TVY1Qk1URTJOekpp/TTJVdFpHUmlNeTAw/TTJRMkxXRm1aVEF0/WW1JME16Vm1aVGhr/WVRGaFhrRXlYa0Zx/Y0djQC5qcGc', rate: '4.7' },
+                { title: 'The Terminator (1984)', img: 'https://imgs.search.brave.com/uifdwj5l1bKObQOCop1OoNH9Nwqv_hOfvU7i4iH3cF4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMtaW4uYm1zY2Ru/LmNvbS9pZWRiL21v/dmllcy9pbWFnZXMv/bW9iaWxlL3RodW1i/bmFpbC94bGFyZ2Uv/dGhlLXRlcm1pbmF0/b3ItZXQwMDA2NTY5/MS0wMi0wNy0yMDIw/LTAzLTUzLTE4Lmpw/Zw', rate: '4.0' },
+                { title: 'Bird Box', img: 'https://imgs.search.brave.com/-PuS0IfpQUUYAIcrRHK6bFetvGspHUuT8bC1U50Cxe8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMwLnNyY2RuLmNv/bS93b3JkcHJlc3Mv/d3AtY29udGVudC91/cGxvYWRzLzIwMTgv/MTIvQmlyZC1Cb3gt/bW92aWUtcG9zdGVy/LmpwZWc_cT01MCZm/aXQ9Y3JvcCZ3PTM2/MCZoPTI0MCZkcHI9/MS41', rate: '4.6' }
+            ],
+            'Comedy': [
+                { title: 'The Grand Budapest Hotel', img: 'https://i.pinimg.com/1200x/d9/98/9f/d9989f8fa3c5adbc049a98c572ad3532.jpg', rate: '4.8' },
+                { title: 'Superbad', img: 'https://i.pinimg.com/1200x/a4/86/50/a486504e8854d00e7fcb84506308a189.jpg', rate: '4.5' },
+                { title: 'Anchorman', img: 'https://i.pinimg.com/1200x/66/20/a4/6620a4976f075b4ccb44bf29e4a49b04.jpg', rate: '4.3' },
+                { title: 'Step Brothers', img: 'https://i.pinimg.com/736x/2e/0e/0f/2e0e0f251fbce42e0319ebca0914b036.jpg', rate: '4.6' },
+                { title: 'The Hangover', img: 'https://i.pinimg.com/1200x/5d/43/8e/5d438ee05ed50368d643346a85d1e86b.jpg', rate: '4.4' },
+                { title: 'Zoolander', img: 'https://i.pinimg.com/1200x/b3/c3/12/b3c312013a52ca50f061b6382b553f37.jpg', rate: '4.2' },
+                { title: 'Tropic Thunder', img: 'https://i.pinimg.com/1200x/ed/eb/32/edeb32e8638e93cc353452c2069789b5.jpg', rate: '4.5' },
+                { title: 'Dumb and Dumber', img: 'https://i.pinimg.com/1200x/64/19/49/6419495828f86602cf5bd789ed8e728b.jpg', rate: '4.6' },
+                { title: 'Old School', img: 'https://i.pinimg.com/736x/aa/bf/68/aabf68758620f7656ad59e14e2fba52a.jpg', rate: '4.4' },
+                { title: 'Pineapple Express', img: 'https://i.pinimg.com/1200x/20/02/40/200240f92275c7380b960b3df0333b56.jpg', rate: '4.5' },
+                { title: 'Shaun of the Dead', img: 'https://i.pinimg.com/736x/d5/82/5c/d5825c2959eb6ceb9e6a779af00d84fd.jpg', rate: '4.7' },
+                { title: 'Deadpool', img: 'https://i.pinimg.com/1200x/03/51/68/035168c1538139e3bd90bf8c71a2efb4.jpg', rate: '4.8' },
+                { title: 'Dhamaal', img: 'https://i.pinimg.com/736x/0f/95/c1/0f95c1c93664de4140a022eaa667c44d.jpg', rate: '4.6' },
+                { title: '3 Idiots', img: 'https://i.pinimg.com/736x/08/93/74/0893747ad8c258831d7181f5402d9a07.jpg', rate: '4.5' },
+                { title: 'Simmba', img: 'https://i.pinimg.com/1200x/58/13/3d/58133d68fb6eef290a858f0307649162.jpg', rate: '4.7' },
+                { title: 'Fukrey', img: 'https://i.pinimg.com/1200x/c2/4d/c0/c24dc080ef0f0af0b2bbdee836e86eae.jpg', rate: '4.6' },
+                { title: 'Golmaal', img: 'https://i.pinimg.com/736x/f1/97/68/f19768940d75a52e761229b6626b0d0f.jpg', rate: '4.8' },
+                { title: 'Munna Bhai M.B.B.S.', img: 'https://i.pinimg.com/1200x/42/62/ac/4262acddcf3fee90a6ba8ce6e9a4ab3f.jpg', rate: '4.7' },
+                { title: 'Andaz Apna Apna', img: 'https://i.pinimg.com/736x/5c/11/d5/5c11d57f470b60756b9a09a7c8853c35.jpg', rate: '4.9' },
+                { title: 'Welcome', img: 'https://i.pinimg.com/1200x/70/90/bd/7090bdd6cb7604e03822772a83e7bd14.jpg', rate: '4.6' },
+                { title: 'Housefull', img: 'https://i.pinimg.com/1200x/f0/20/c1/f020c1464eb9afced8b3550a5572f05f.jpg', rate: '4.5' },
+                { title: 'Dilwale', img: 'https://i.pinimg.com/736x/ea/9e/c2/ea9ec23e2043cbf7f8a1af1082845367.jpg', rate: '4.4' },
+                { title: 'Chennai Express', img: 'https://i.pinimg.com/1200x/f0/5e/88/f05e88bba937fef6d32e23a13350f112.jpg', rate: '4.3' },
+            ],
+            'Romantic': [
+                { title: 'The Notebook', img: 'https://i.pinimg.com/736x/ce/3c/e1/ce3ce1ad1fa95a8fafce53e0772a604d.jpg', rate: '4.8' },
+                { title: 'Pride and Prejudice', img: 'https://i.pinimg.com/736x/22/57/f6/2257f60e84967cfa6fa9427fdc0cef46.jpg', rate: '4.7' },
+                { title: 'La La Land', img: 'https://i.pinimg.com/736x/a3/fe/19/a3fe1953058d51294b8c061a9f76ead7.jpg', rate: '4.6' },
+                { title: 'A Walk to Remember', img: 'https://i.pinimg.com/736x/c7/ef/bc/c7efbc8c900dce91a5d458dbb68725b0.jpg', rate: '4.5' },
+                { title: 'The Fault in Our Stars', img: 'https://i.pinimg.com/1200x/57/68/99/576899786d810ec193be1b887a183797.jpg', rate: '4.4' },
+                { title: 'Titanic', img: 'https://i.pinimg.com/1200x/d1/0e/a7/d10ea7a49ea2bc59842ca422f4caf749.jpg', rate: '4.3' },
+                { title: 'The Vow', img: 'https://i.pinimg.com/736x/d9/bd/89/d9bd892d211a363c49893de29eef5699.jpg', rate: '4.2' },
+                { title: 'Beauty And Beast', img: 'https://i.pinimg.com/736x/de/8e/38/de8e385538199b48a5c8fc3d5853f43f.jpg', rate: '4.1' },
+                { title: 'The Lucky One', img: 'https://i.pinimg.com/736x/7b/0f/5e/7b0f5ed2e62d7fca969d85dd393b6115.jpg', rate: '4.0' },
+                { title: 'Safe Haven', img: 'https://i.pinimg.com/1200x/5b/87/bc/5b87bcb3b6ad16e618f4d8b7fa9cbdcc.jpg', rate: '3.9' },  
+                { title: 'Dear John', img: 'https://i.pinimg.com/1200x/ae/14/b4/ae14b40a62bdbf81b8776743db9f388e.jpg', rate: '4.3' },
+                { title: 'The Time Travelers Wife', img: 'https://i.pinimg.com/1200x/2a/4d/b0/2a4db007d90ca3a41c6126cfcb9012c2.jpg', rate: '4.2' },
+                { title: 'Me Before You', img: 'https://i.pinimg.com/736x/ac/ec/ee/aceceecd1dd4c92c552a3851875f40f1.jpg', rate: '4.0' },
+                { title: 'The Proposal', img: 'https://i.pinimg.com/736x/ba/10/6d/ba106dcf3eb8a9e7f7e4a2dcfabe2739.jpg', rate: '4.5' },
+                { title: 'Crazy Rich Asians', img: 'https://i.pinimg.com/736x/48/34/0c/48340c2234e4b7f30efe923dfb37561d.jpg', rate: '4.6' },
+                
+                
+            ],
+
+            'New': [
+                { title: 'Silent Sea', img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=500', rate: '4.3' },
+                { title: 'Project Hail Mary', img: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?q=80&w=500', rate: '5.0' },
+                { title: 'Ronin', img: 'https://images.unsplash.com/photo-1512149177596-f817c7ef5d4c?q=80&w=500', rate: '4.6' },
+                { title: 'Gladiator 2', img: 'https://i.pinimg.com/736x/bc/af/43/bcaf4391b6cfc77a74ede9536e411c36.jpg', rate: '4.4' },
+                { title: 'Extraction 3', img: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=500', rate: '4.0' }
+            ]
+        };
+
+        const heroConfigs = {
+            'Home': { title: 'THE MARTRIX', desc: 'The most anticipated space odyssey of 2026. Explore the unknown reaches of the Andromeda galaxy.', img: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1920' },
+            'Action': { title: 'HIGH OCTANE', desc: 'Fast cars, intense combat, and legendary heroes. Feel the rush.', img: 'https://i.pinimg.com/1200x/14/85/15/148515aa7a0bf8f9f1a95e8750b37118.jpg' },
+            'Anime': { title: 'MAGIC & MIGHT', desc: 'Explore fantastical worlds and epic battles from the best of Japan.', img: 'https://i.pinimg.com/1200x/64/1a/21/641a211e36ef662c2ccd6c5fb5ea0a15.jpg' },
+            'Sci-Fi': { title: 'FUTURE WORLDS', desc: 'Step into tomorrow with mind-bending stories of time and space.', img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=1920' },
+            'Comedy': { title: 'LAUGH OUT LOUD', desc: 'From slapstick to satire, the best comedies to brighten your day.', img: 'https://i.pinimg.com/736x/26/8d/ba/268dba3130fd2f89ff879050a489f9af.jpg' },
+            'Romantic': { title: 'LOVE STORIES', desc: 'Heartfelt tales of romance, passion, and unforgettable connections.', img: 'https://i.pinimg.com/736x/68/23/1c/68231cc12abe771553c81ffd19dcb108.jpg' },
+        };
+
+       let watchHistory = [];
+
+
+function switchPage(pageName) {
+    const hero = document.getElementById('hero-banner');
+    const pageTitle = document.getElementById('page-title');
+    const searchInput = document.getElementById('searchInput');
+
+  
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(`nav-${pageName}`).classList.add('active');
+
+    if (pageName === 'Search') {
+        searchInput.focus();
+        return; 
+    }
+
+    if (pageName === 'History') {
+        hero.style.display = 'none';
+        pageTitle.innerText = "Your Recently Watched";
+        renderGrid(watchHistory);
+    } else {
+        hero.style.display = 'flex';
+        const config = heroConfigs[pageName] || heroConfigs['Home'];
+        hero.style.background = `url('${config.img}')`;
+        hero.style.backgroundSize = "cover";
+        document.getElementById('hero-title').innerText = config.title;
+        document.getElementById('hero-desc').innerText = config.desc;
+        
+        pageTitle.innerText = pageName === 'Home' ? "Top Trending Movies" : pageName + " Library";
+
+        let movies = [];
+        if (pageName === 'Home') {
+            movies = [...movieDB.New, ...movieDB.Action, ...movieDB.Anime, ...movieDB['Sci-Fi']];
+        } else {
+            movies = movieDB[pageName] || [];
+        }
+        renderGrid(movies);
+    }
+}
+
+
+function renderGrid(movies){
+
+const grid=document.getElementById('movie-grid');
+
+grid.innerHTML=movies.map(m=>`
+
+<div class="movie-card">
+
+<img src="${m.img}">
+
+<div class="movie-overlay">
+
+<div class="m-title">${m.title}</div>
+
+<div class="m-rating">★ ${m.rate}</div>
+
+</div>
+
+</div>
+
+`).join('');
+}
+
+function addToHistory(title, img, rate) {
+    
+    if (!watchHistory.some(m => m.title === title)) {
+        watchHistory.unshift({ title, img, rate });
+        
+        document.getElementById('hist-badge').innerText = watchHistory.length;
+        alert("Added " + title + " to history!");
+    }
+}
+
+
+function searchMovies(){
+
+const input=document.getElementById("searchInput").value.toLowerCase();
+
+let allMovies=[
+...movieDB.Action,
+...movieDB.Anime,
+...movieDB['Sci-Fi'],
+...movieDB.New
+];
+
+const results=allMovies.filter(movie =>
+movie.title.toLowerCase().includes(input)
+);
+
+if(input===""){
+switchPage('Home');
+return;
+}
+
+renderGrid(results);
+
+document.getElementById('page-title').innerText="Search Results";
+
+}
+
+window.onload=()=>switchPage('Home');
+
+
+function renderGrid(movies) {
+    const grid = document.getElementById('movie-grid');
+    
+    if (movies.length === 0) {
+        grid.innerHTML = "<p style='color:#777; padding:20px;'>No movies found.</p>";
+        return;
+    }
+
+    grid.innerHTML = movies.map(m => `
+        <div class="movie-card" onclick="addToHistory('${m.title.replace(/'/g, "\\'")}', '${m.img}', '${m.rate}')">
+            <img src="${m.img}">
+            <div class="movie-overlay">
+                <div class="m-title">${m.title}</div>
+                <div class="m-rating">★ ${m.rate}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+
+function searchMovies() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const pageTitle = document.getElementById('page-title');
+
+    let allMovies = [];
+    Object.values(movieDB).forEach(category => {
+        allMovies = [...allMovies, ...category];
+    });
+
+    const results = allMovies.filter(movie =>
+        movie.title.toLowerCase().includes(input)
+    );
+
+    if (input === "") {
+        switchPage('Home');
+        return;
+    }
+
+    renderGrid(results);
+    pageTitle.innerText = "Search Results for: " + input;
+}
+
+window.onload = () => switchPage('Home');
+
+</script>
+
+</script>
+
+</body>
+</html>
